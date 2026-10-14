@@ -5,7 +5,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-    <meta name="dcterms.date" content="2026-09-26">
+    <meta name="dcterms.date" content="2026-10-14">
 
     <title>State-of-the-Art Orbit Uncertainty Propagation Methods used in Space Situational Awareness (SDA)</title>
     <style>
@@ -157,10 +157,10 @@
 <link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script> 
       <meta name="citation_title" content="State-of-the-Art Orbit Uncertainty Propagation Methods used in Space Situational Awareness (SDA)">
 <meta name="citation_author" content="Srihari S">
-<meta name="citation_publication_date" content="2026-09-26">
-<meta name="citation_cover_date" content="2026-09-26">
+<meta name="citation_publication_date" content="2026-10-14">
+<meta name="citation_cover_date" content="2026-10-14">
 <meta name="citation_year" content="2026">
-<meta name="citation_online_date" content="2026-09-26">
+<meta name="citation_online_date" content="2026-10-14">
 <meta name="citation_fulltext_html_url" content="https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html">
 <meta name="citation_language" content="en">
 <meta name="citation_reference" content="citation_title=Orbit uncertainty propagation in space situational awareness applied to conjunction assessment;,citation_author=Justin Bos;,citation_publication_date=2025;,citation_cover_date=2025;,citation_year=2025;">
@@ -248,7 +248,7 @@
                 <div>
             <div class="quarto-title-meta-heading">Published</div>
             <div class="quarto-title-meta-contents">
-              <p class="date">September 26, 2026</p>
+              <p class="date">October 14, 2026</p>
             </div>
           </div>
           
@@ -279,7 +279,8 @@
   <ul class="collapse">
   <li><a href="#linear-methods" id="toc-linear-methods" class="nav-link" data-scroll-target="#linear-methods">1. Linear Methods</a></li>
   <li><a href="#nonlinear-methods" id="toc-nonlinear-methods" class="nav-link" data-scroll-target="#nonlinear-methods">2. Nonlinear Methods</a></li>
-  <li><a href="#coordinates-transformation" id="toc-coordinates-transformation" class="nav-link" data-scroll-target="#coordinates-transformation">3. Coordinates Transformation</a></li>
+  <li><a href="#distribution-aware-hybrid-methods" id="toc-distribution-aware-hybrid-methods" class="nav-link" data-scroll-target="#distribution-aware-hybrid-methods">3. Distribution Aware Hybrid methods</a></li>
+  <li><a href="#coordinates-transformation" id="toc-coordinates-transformation" class="nav-link" data-scroll-target="#coordinates-transformation">4. Coordinates Transformation</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#the-sampling-baseline-monte-carlo-mc" id="toc-the-sampling-baseline-monte-carlo-mc" class="nav-link" data-scroll-target="#the-sampling-baseline-monte-carlo-mc">The Sampling Baseline: Monte Carlo (MC)</a>
@@ -615,18 +616,18 @@
 <li><p><strong>DA-LOADS Multi-fidelity (Fossà):</strong> The mind-map explicitly labels the author’s core contribution here—a multifidelity technique that leverages <strong>Low-Order Automatic Domain Splitting (LOADS)</strong> to adaptively manage nonlinearities.</p></li>
 </ul>
 </section>
-<section id="c.-pdf-based-methods" class="level4">
-<h4 class="anchored" data-anchor-id="c.-pdf-based-methods"><strong>C. Pdf-based Methods</strong></h4>
+</section>
+<section id="distribution-aware-hybrid-methods" class="level3">
+<h3 class="anchored" data-anchor-id="distribution-aware-hybrid-methods">3. Distribution Aware Hybrid methods</h3>
 <p>These methods aim to provide a functional or analytical representation of the evolved probability density function.</p>
 <ul>
-<li><p><strong>Fokker-Planck Equation (FPE):</strong> A partial differential equation (PDE) that provides a complete statistical description but suffers from the “curse of dimensionality”.</p></li>
+<li><p><strong>Fokker-Planck Equation (FPE):</strong> A partial differential equation (PDE) that provides a complete statistical description of the trajectory governed by the underlying stochastic differential equation (SDE). It is computationally intractable for high-dimensional problems.</p></li>
 <li><p><strong>Liouville’s Equation:</strong> A quasi-linear PDE used when the diffusion term (process noise) can be neglected.</p></li>
 <li><p><strong>Gaussian Mixture Models (GMM):</strong> Approximates a non-Gaussian pdf as a weighted sum of Gaussian kernels, transforming one complex problem into several smaller sub-problems.</p></li>
 </ul>
 </section>
-</section>
 <section id="coordinates-transformation" class="level3">
-<h3 class="anchored" data-anchor-id="coordinates-transformation">3. Coordinates Transformation</h3>
+<h3 class="anchored" data-anchor-id="coordinates-transformation">4. Coordinates Transformation</h3>
 <p>In his thesis, Fossa emphasizes that nonlinearity is not just an intrinsic system attribute but is <strong>coupled with the mathematical representation</strong> chosen. In the context of UP, this fact can be leveraged to reduce the complexity of the problem by choosing a set of coordinates that minimizes the nonlinearity of the system at hand. In this case, linearized or lower-order UP methods could still provide a sufficient accuracy in the transformed state pdf while significantly improving the computational performance <span class="citation" data-cites="fossa2024multifidelity">(<a href="#ref-fossa2024multifidelity" role="doc-biblioref">Fossa et al. 2024</a>)</span>. Uncertainty propagation methods were applied to the following coordinate sets in literature:</p>
 <ul>
 <li><p><strong>Cartesian:</strong> Popular for simplicity but highly nonlinear due to inverse-square gravity.</p></li>
@@ -640,7 +641,6 @@
 </ul></li>
 <li><p><strong>Regularized Coordinates:</strong> Redundant variables like the <strong>Dromo</strong> formulation or <strong>Kustaanheimo-Stiefel (KS)</strong> variables used to regularize dynamics.</p></li>
 </ul>
-<p>The following sections provide a detailed overview of the most widely used methods in the literature, highlighting their theoretical foundations, practical implementations, and performance characteristics.</p>
 <div class="cell-container"><div class="cell-decorator"><pre>In [1]:</pre></div><div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -663,7 +663,7 @@
         State Transition Tensors (STT)
         Differential Algebra (DA)
             DA-LOADS Multi-fidelity
-      PDF-based Methods
+    Distribution Aware Hybrid methods
         Fokker-Planck Equation (FPE)
         Liouville's Equation
         Gaussian Mixture Models (GMM)
@@ -674,6 +674,7 @@
 </div>
 </div>
 </div></div>
+<p>The following sections provide a detailed overview of the most widely used methods in the literature, highlighting their theoretical foundations, practical implementations, and performance characteristics.</p>
 <hr>
 </section>
 </section>

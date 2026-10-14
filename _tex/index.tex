@@ -222,7 +222,7 @@
 \title{State-of-the-Art Orbit Uncertainty Propagation Methods used in
 Space Situational Awareness (SDA)}
 \author{Srihari S}
-\date{2026-09-26}
+\date{2026-10-14}
 \begin{document}
 \maketitle
 
@@ -532,8 +532,8 @@ knowledge of the system's governing equations.
   to adaptively manage nonlinearities.
 \end{itemize}
 
-\paragraph{\texorpdfstring{\textbf{C. Pdf-based
-Methods}}{C. Pdf-based Methods}}\label{c.-pdf-based-methods}
+\subsubsection{3. Distribution Aware Hybrid
+methods}\label{distribution-aware-hybrid-methods}
 
 These methods aim to provide a functional or analytical representation
 of the evolved probability density function.
@@ -541,8 +541,10 @@ of the evolved probability density function.
 \begin{itemize}
 \item
   \textbf{Fokker-Planck Equation (FPE):} A partial differential equation
-  (PDE) that provides a complete statistical description but suffers
-  from the ``curse of dimensionality''.
+  (PDE) that provides a complete statistical description of the
+  trajectory governed by the underlying stochastic differential equation
+  (SDE). It is computationally intractable for high-dimensional
+  problems.
 \item
   \textbf{Liouville's Equation:} A quasi-linear PDE used when the
   diffusion term (process noise) can be neglected.
@@ -552,7 +554,7 @@ of the evolved probability density function.
   problem into several smaller sub-problems.
 \end{itemize}
 
-\subsubsection{3. Coordinates
+\subsubsection{4. Coordinates
 Transformation}\label{coordinates-transformation}
 
 In his thesis, Fossa emphasizes that nonlinearity is not just an
@@ -599,15 +601,15 @@ methods were applied to the following coordinate sets in literature:
   variables used to regularize dynamics.
 \end{itemize}
 
+\includegraphics[width=9.78in,height=6.54in]{index_files/figure-latex/mermaid-figure-1.png}
+
+\textsubscript{Source:
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
+Notebook}}
+
 The following sections provide a detailed overview of the most widely
 used methods in the literature, highlighting their theoretical
 foundations, practical implementations, and performance characteristics.
-
-\includegraphics[width=8.78in,height=7.16in]{index_files/figure-latex/mermaid-figure-1.png}
-
-\textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
-Notebook}}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
@@ -709,7 +711,7 @@ Simulation}\label{algorithmic-flow-of-monte-carlo-simulation}
 \includegraphics[width=6.1in,height=7.65in]{index_files/figure-latex/mermaid-figure-18.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsection{Role as the ``Ground Truth''
@@ -984,7 +986,7 @@ orbital uncertainty using the LinCov framework:
 \includegraphics[width=2.88in,height=10.56in]{index_files/figure-latex/mermaid-figure-17.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsection{Performance Analysis: The Efficiency-Accuracy
@@ -1297,7 +1299,7 @@ implicit second-order moment method:
 \includegraphics[width=3.06in,height=16.15in]{index_files/figure-latex/mermaid-figure-16.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsection{Critical Strengths and
@@ -1452,7 +1454,7 @@ Filter:
 \includegraphics[width=6.1in,height=16.56in]{index_files/figure-latex/mermaid-figure-15.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsection{Variations and Hybrid
@@ -1735,7 +1737,7 @@ coefficients. Two primary approaches are utilized:
 \includegraphics[width=2.88in,height=11.31in]{index_files/figure-latex/mermaid-figure-14.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsection{Intrusive PCE Methodology}\label{intrusive-pce-methodology}
@@ -1770,7 +1772,7 @@ polynomial algebra operators.
 \includegraphics[width=2.88in,height=8.15in]{index_files/figure-latex/mermaid-figure-13.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsection{Variations of Expansion and Surrogate
@@ -2020,7 +2022,7 @@ Propagation}\label{standard-da-uncertainty-propagation}
 \includegraphics[width=6.1in,height=11.86in]{index_files/figure-latex/mermaid-figure-12.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsubsection{DA with Automatic Domain Splitting
@@ -2029,7 +2031,7 @@ Notebook}}
 \includegraphics[width=5.56in,height=9.83in]{index_files/figure-latex/mermaid-figure-11.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsection{Variations and Algorithmic
@@ -2590,7 +2592,7 @@ STT-based uncertainty propagation campaign.
 \includegraphics[width=6.1in,height=13.98in]{index_files/figure-latex/mermaid-figure-10.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsection{Variations and Algorithmic
@@ -2920,7 +2922,7 @@ Implementation}\label{algorithm-flowchart-for-dstttdstt-implementation}
 \includegraphics[width=5.4in,height=15.81in]{index_files/figure-latex/mermaid-figure-9.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \emph{(Ref: Boone and McMahon (2023) , Zhou et al. (2024) )}
@@ -3085,7 +3087,7 @@ nonlinear covariance propagation.
 \includegraphics[width=2.88in,height=11.06in]{index_files/figure-latex/mermaid-figure-8.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -3263,7 +3265,7 @@ Propagation}\label{algorithm-flowchart-for-ett-propagation}
 \includegraphics[width=2.88in,height=13.73in]{index_files/figure-latex/mermaid-figure-7.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsubsection{4. Variations and Comparative
@@ -3456,7 +3458,7 @@ number of components to generate.
 \includegraphics[width=6.1in,height=12.47in]{index_files/figure-latex/mermaid-figure-6.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsection{Variations and Hybrid
@@ -3983,7 +3985,7 @@ Flowchart}}{Algorithmic Flowchart}}\label{algorithmic-flowchart}
 \includegraphics[width=2.88in,height=14.56in]{index_files/figure-latex/mermaid-figure-5.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsubsection{Method 2: Differential Algebra (DA) and Adaptive GMM
@@ -4029,7 +4031,7 @@ the sources:
 \includegraphics[width=6.1in,height=13.37in]{index_files/figure-latex/mermaid-figure-4.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \subsection{Hybrid and Efficiency-Optimized
@@ -4221,7 +4223,7 @@ Propagator}\label{algorithm-the-taylor-diffusion-propagator}
 \includegraphics[width=3.73in,height=15.49in]{index_files/figure-latex/mermaid-figure-3.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
@@ -4328,7 +4330,7 @@ The following flowchart details the procedural logic for identifying
 \includegraphics[width=6.87in,height=16.14in]{index_files/figure-latex/mermaid-figure-2.png}
 
 \textsubscript{Source:
-\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index.qmd.html}{Article
+\href{https://r16-srihari.github.io/Orbital-Uncertainty-Propagation-Literature-Review/index-preview.html}{Article
 Notebook}}
 
 \section{B: Derivation of the differential equation for first and

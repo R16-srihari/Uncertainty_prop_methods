@@ -146,16 +146,16 @@ Unlike sample-based methods, these require complete mathematical knowledge of th
 
 *   **DA-LOADS Multi-fidelity (Fossà):** The mind-map explicitly labels the author's core contribution here—a multifidelity technique that leverages **Low-Order Automatic Domain Splitting (LOADS)** to adaptively manage nonlinearities.
 
-#### **C. Pdf-based Methods**
+### 3. Distribution Aware Hybrid methods
 These methods aim to provide a functional or analytical representation of the evolved probability density function.
 
-*   **Fokker-Planck Equation (FPE):** A partial differential equation (PDE) that provides a complete statistical description but suffers from the "curse of dimensionality".
+*   **Fokker-Planck Equation (FPE):** A partial differential equation (PDE) that provides a complete statistical description of the trajectory governed by the underlying stochastic differential equation (SDE). It is computationally intractable for high-dimensional problems.
 
 *   **Liouville's Equation:** A quasi-linear PDE used when the diffusion term (process noise) can be neglected.
 
 *   **Gaussian Mixture Models (GMM):** Approximates a non-Gaussian pdf as a weighted sum of Gaussian kernels, transforming one complex problem into several smaller sub-problems.
 
-### 3. Coordinates Transformation
+### 4. Coordinates Transformation
 In his thesis, Fossa emphasizes that nonlinearity is not just an intrinsic system attribute but is **coupled with the mathematical representation** chosen. In the context of UP, this fact can be leveraged to reduce the complexity of the problem by choosing a set of coordinates that minimizes the nonlinearity of the system at hand. In
 this case, linearized or lower-order UP methods could still provide a sufficient accuracy
 in the transformed state pdf while significantly improving the computational performance [@fossa2024multifidelity]. Uncertainty propagation methods were applied to the following coordinate sets in literature:
@@ -176,7 +176,6 @@ in the transformed state pdf while significantly improving the computational per
 
 *   **Regularized Coordinates:** Redundant variables like the **Dromo** formulation or **Kustaanheimo-Stiefel (KS)** variables used to regularize dynamics.
 
-The following sections provide a detailed overview of the most widely used methods in the literature, highlighting their theoretical foundations, practical implementations, and performance characteristics.
 
 ```{mermaid size=200%}
 mindmap
@@ -196,12 +195,14 @@ mindmap
         State Transition Tensors (STT)
         Differential Algebra (DA)
             DA-LOADS Multi-fidelity
-      PDF-based Methods
+    Distribution Aware Hybrid methods
         Fokker-Planck Equation (FPE)
         Liouville's Equation
         Gaussian Mixture Models (GMM)
     Coordinate Transformations
 ```
+
+The following sections provide a detailed overview of the most widely used methods in the literature, highlighting their theoretical foundations, practical implementations, and performance characteristics.
 
 ---
 
@@ -352,6 +353,7 @@ To mitigate the extreme computational burden of the base Monte Carlo simulation,
 *   **Modified Chebyshev Picard Iteration (MCPI-MC) with MEqOE:** Combines Modified Equinoctial Orbital Elements (MEqOE) with Modified Chebyshev Picard Iteration (MCPI) to approximate long-arc trajectory segments globally rather than step-by-step. Integrating MEEs expands the convergence domain, and incorporating local Taylor series gravity expansions enables fast parallel Monte Carlo evaluations across complex gravity fields.
 
 *   **Design and Analysis of Computer Experiments (DACE) & Space-Filling Sampling:** Replaces purely random pseudo-sampling with space-filling designs such as Latin Hypercube Sampling (LHS). LHS partitions variable probability distributions into equiprobable strata, enabling the construction of computationally inexpensive statistical meta-models (Kriging, Random Forests, Radial Basis Functions) for sensitivity analysis and outlier detection.
+
 *   **Latin Hypercube Sampling (LHS):** Extends standard Monte Carlo by using stratified space-filling designs that guarantee uniform coverage of each input dimension, reducing variance and improving efficiency for surrogate model training. When combined with machine learning surrogates (e.g., Random Forests) or variance-reduction techniques like Importance Sampling, LHS can achieve accurate uncertainty propagation with far fewer high-fidelity model evaluations, making it suitable for sensitivity analysis and outlier detection in high-dimensional astrodynamics problems.
 
 *   **MC from Epoch vs. MC from TCA:** Baseline "from Epoch" propagation uses high-fidelity models from the initial measurement time, while "from TCA" propagates uncertainty to the Time of Closest Approach (TCA) first and then performs a localized MC simulation, significantly saving time when it comes to rare-event probability (like collision probability $P_C$) estimation.
